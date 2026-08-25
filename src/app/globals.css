@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta institucional: azul y oro de la Universidad de Sonora. */
+  --color-uni-50: #eef4fb;
+  --color-uni-100: #d7e5f5;
+  --color-uni-200: #b0cbea;
+  --color-uni-300: #7ea9d9;
+  --color-uni-400: #4a80c2;
+  --color-uni-500: #2a5fa5;
+  --color-uni-600: #1c4682;
+  --color-uni-700: #143567;
+  --color-uni-800: #0f2950;
+  --color-uni-900: #0a1c38;
+
+  --color-oro-300: #f7d68a;
+  --color-oro-400: #f0b323;
+  --color-oro-500: #d99a0d;
+
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+}
+
+:root {
+  --fondo: #f6f7fb;
+  --superficie: #ffffff;
+  --borde: #e4e7ee;
+  --texto: #10182b;
+  --texto-suave: #5b6478;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #0b1120;
+    --superficie: #131c31;
+    --borde: #22304d;
+    --texto: #eef2f9;
+    --texto-suave: #96a1b8;
+  }
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@utility superficie {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+}
+
+@utility texto-suave {
+  color: var(--texto-suave);
+}
+
+/* El mapa de Leaflet necesita altura explícita y un z-index bajo para no
+   taparse con la barra de navegación. */
+.leaflet-container {
+  height: 100%;
+  width: 100%;
+  z-index: 0;
+  background: var(--superficie);
+  font-family: var(--font-sans);
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+}
+
+/* Barra de desplazamiento discreta para las listas laterales. */
+.scroll-fino::-webkit-scrollbar {
+  width: 8px;
+}
+.scroll-fino::-webkit-scrollbar-thumb {
+  background: var(--borde);
+  border-radius: 999px;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.aparecer {
+  animation: aparecer 0.25s ease-out both;
+}

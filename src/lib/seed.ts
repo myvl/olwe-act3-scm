@@ -1,0 +1,263 @@
+import type { Asistencia, Mensaje, Perfil, Plan } from "./types";
+
+/**
+ * Datos de demostración. En producción esto vive en Supabase (ver supabase/schema.sql).
+ * Las horas se generan relativas a "hoy" para que la demo nunca se vea vencida.
+ */
+function enHoras(horas: number): string {
+  return new Date(Date.now() + horas * 3600_000).toISOString();
+}
+
+export const PERFILES: Perfil[] = [
+  {
+    id: "u1",
+    correo: "a219203344@unison.mx",
+    expediente: "219203344",
+    nombre: "Regina Valenzuela",
+    carrera: "Ingeniería en Sistemas de Información",
+    semestre: 6,
+    foraneo: false,
+    ciudadOrigen: "Hermosillo, Son.",
+    avatar: "🦉",
+    intereses: ["Programación", "Café", "Cine"],
+    bio: "Organizo maratones de código y siempre ando buscando con quién estudiar.",
+  },
+  {
+    id: "u2",
+    correo: "a221004512@unison.mx",
+    expediente: "221004512",
+    nombre: "Diego Ontiveros",
+    carrera: "Medicina",
+    semestre: 4,
+    foraneo: true,
+    ciudadOrigen: "Navojoa, Son.",
+    avatar: "🩺",
+    intereses: ["Fútbol", "Senderismo", "Anatomía"],
+    bio: "Foráneo de Navojoa. Llegué sin conocer a nadie, así que armo planes.",
+  },
+  {
+    id: "u3",
+    correo: "a220117788@unison.mx",
+    expediente: "220117788",
+    nombre: "Ximena Bracamontes",
+    carrera: "Artes Escénicas",
+    semestre: 8,
+    foraneo: true,
+    ciudadOrigen: "Culiacán, Sin.",
+    avatar: "🎭",
+    intereses: ["Teatro", "Danza", "Fotografía"],
+    bio: "Si hay escenario, ahí ando.",
+  },
+  {
+    id: "u4",
+    correo: "a222556677@unison.mx",
+    expediente: "222556677",
+    nombre: "Emiliano Grijalva",
+    carrera: "Derecho",
+    semestre: 2,
+    foraneo: false,
+    ciudadOrigen: "Hermosillo, Son.",
+    avatar: "⚖️",
+    intereses: ["Debate", "Ajedrez", "Podcasts"],
+    bio: "Primer año. Aprendiendo a no perderme en el campus.",
+  },
+  {
+    id: "u5",
+    correo: "a218994411@unison.mx",
+    expediente: "218994411",
+    nombre: "Paulina Ruiz",
+    carrera: "Psicología",
+    semestre: 7,
+    foraneo: false,
+    ciudadOrigen: "Guaymas, Son.",
+    avatar: "🧠",
+    intereses: ["Lectura", "Yoga", "Voluntariado"],
+    bio: "Me interesa la salud mental estudiantil. Hago círculos de lectura.",
+  },
+];
+
+/** Usuario con el que arranca la demo. */
+export const PERFIL_DEMO = "u1";
+
+export const PLANES: Plan[] = [
+  {
+    id: "p1",
+    titulo: "Maratón de estudio — Cálculo III",
+    descripcion:
+      "Nos vemos en la sala 2 de la Biblioteca Central para repasar series y sucesiones antes del parcial. Traigan formulario. Habrá café.",
+    categoria: "Académico",
+    anfitrionId: "u1",
+    inicio: enHoras(5),
+    duracionMin: 180,
+    lugarNombre: "Biblioteca Central UNISON",
+    lat: 29.0839,
+    lng: -110.9605,
+    cupoMax: 12,
+    requisitos: { semestreMin: 3 },
+    creadoEn: enHoras(-30),
+  },
+  {
+    id: "p2",
+    titulo: "Cascarita en la cancha de Ingeniería",
+    descripcion:
+      "Fútbol 7 casual, sin nivel mínimo. Solo trae tenis y agua. Armamos equipos ahí mismo.",
+    categoria: "Deportivo",
+    anfitrionId: "u2",
+    inicio: enHoras(9),
+    duracionMin: 120,
+    lugarNombre: "Canchas deportivas UNISON",
+    lat: 29.0861,
+    lng: -110.9634,
+    cupoMax: 14,
+    requisitos: {},
+    creadoEn: enHoras(-26),
+  },
+  {
+    id: "p3",
+    titulo: "Bienvenida para foráneos: tour por el centro",
+    descripcion:
+      "¿Acabas de llegar a Hermosillo? Caminata por Plaza Zaragoza, Catedral y cena de tacos. Ideal si aún no conoces a nadie.",
+    categoria: "Social",
+    anfitrionId: "u3",
+    inicio: enHoras(28),
+    duracionMin: 240,
+    lugarNombre: "Plaza Zaragoza, Centro",
+    lat: 29.073,
+    lng: -110.9559,
+    cupoMax: 20,
+    requisitos: { soloForaneos: true },
+    creadoEn: enHoras(-20),
+  },
+  {
+    id: "p4",
+    titulo: "Ensayo abierto de teatro",
+    descripcion:
+      "Ensayo del montaje de fin de semestre. Puedes venir solo a mirar o a leer un papel. Cero experiencia requerida.",
+    categoria: "Cultural",
+    anfitrionId: "u3",
+    inicio: enHoras(33),
+    duracionMin: 150,
+    lugarNombre: "Teatro Emiliana de Zubeldía",
+    lat: 29.0817,
+    lng: -110.9578,
+    cupoMax: 25,
+    requisitos: {},
+    creadoEn: enHoras(-18),
+  },
+  {
+    id: "p5",
+    titulo: "Círculo de lectura y salud mental",
+    descripcion:
+      "Sesión tranquila para leer y platicar sobre manejo del estrés en época de exámenes. Espacio seguro, sin juicios.",
+    categoria: "Social",
+    anfitrionId: "u5",
+    inicio: enHoras(52),
+    duracionMin: 90,
+    lugarNombre: "Jardín de Psicología",
+    lat: 29.0806,
+    lng: -110.9619,
+    cupoMax: 10,
+    requisitos: {},
+    creadoEn: enHoras(-14),
+  },
+  {
+    id: "p6",
+    titulo: "Torneo relámpago de ajedrez",
+    descripcion:
+      "Ocho jugadores, sistema suizo, partidas de 10 minutos. El ganador se lleva el café de la semana.",
+    categoria: "Gaming",
+    anfitrionId: "u4",
+    inicio: enHoras(56),
+    duracionMin: 120,
+    lugarNombre: "Cafetería Central UNISON",
+    lat: 29.0832,
+    lng: -110.959,
+    cupoMax: 8,
+    requisitos: {},
+    creadoEn: enHoras(-10),
+  },
+  {
+    id: "p7",
+    titulo: "Limpieza del Cerro de la Campana",
+    descripcion:
+      "Jornada de voluntariado ambiental. Llevamos bolsas y guantes; tú lleva gorra y bloqueador. Cuenta para horas de servicio social.",
+    categoria: "Voluntariado",
+    anfitrionId: "u5",
+    inicio: enHoras(78),
+    duracionMin: 180,
+    lugarNombre: "Cerro de la Campana",
+    lat: 29.0871,
+    lng: -110.9509,
+    cupoMax: 30,
+    requisitos: { semestreMin: 2 },
+    creadoEn: enHoras(-8),
+  },
+  {
+    id: "p8",
+    titulo: "Noche de exposición: proyectos de Sistemas",
+    descripcion:
+      "Los equipos de sexto semestre presentan sus proyectos. Vengan a dar feedback y a hacer networking con egresados.",
+    categoria: "Académico",
+    anfitrionId: "u1",
+    inicio: enHoras(101),
+    duracionMin: 180,
+    lugarNombre: "Auditorio del Depto. de Ingeniería Industrial",
+    lat: 29.0855,
+    lng: -110.9612,
+    cupoMax: 40,
+    requisitos: { carreras: ["Ingeniería en Sistemas de Información"] },
+    creadoEn: enHoras(-6),
+  },
+];
+
+export const ASISTENCIAS: Asistencia[] = [
+  { planId: "p1", perfilId: "u4", creadoEn: enHoras(-24) },
+  { planId: "p1", perfilId: "u2", creadoEn: enHoras(-22) },
+  { planId: "p2", perfilId: "u4", creadoEn: enHoras(-20) },
+  { planId: "p2", perfilId: "u1", creadoEn: enHoras(-19) },
+  { planId: "p2", perfilId: "u5", creadoEn: enHoras(-18) },
+  { planId: "p3", perfilId: "u2", creadoEn: enHoras(-16) },
+  { planId: "p4", perfilId: "u5", creadoEn: enHoras(-12) },
+  { planId: "p6", perfilId: "u2", creadoEn: enHoras(-9) },
+  { planId: "p7", perfilId: "u3", creadoEn: enHoras(-7) },
+  { planId: "p7", perfilId: "u4", creadoEn: enHoras(-6) },
+];
+
+export const MENSAJES: Mensaje[] = [
+  {
+    id: "m1",
+    planId: "p1",
+    perfilId: "u1",
+    texto: "¡Ya aparté la sala 2! Nos vemos ahí, lleguen 10 min antes.",
+    creadoEn: enHoras(-20),
+  },
+  {
+    id: "m2",
+    planId: "p1",
+    perfilId: "u4",
+    texto: "¿Alguien tiene el formulario del parcial pasado?",
+    creadoEn: enHoras(-18),
+  },
+  {
+    id: "m3",
+    planId: "p1",
+    perfilId: "u2",
+    texto: "Yo lo tengo, lo llevo impreso para todos 👌",
+    creadoEn: enHoras(-17),
+  },
+  {
+    id: "m4",
+    planId: "p2",
+    perfilId: "u2",
+    texto: "Recuerden traer playera clara y oscura para dividir equipos.",
+    creadoEn: enHoras(-15),
+  },
+  {
+    id: "m5",
+    planId: "p3",
+    perfilId: "u3",
+    texto:
+      "Nos juntamos en el kiosco de la plaza. Si te pierdes, escribe por aquí y salgo por ti.",
+    creadoEn: enHoras(-13),
+  },
+];
