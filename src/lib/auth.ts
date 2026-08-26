@@ -61,6 +61,12 @@ export type Resultado =
 
 const FORMATO_CORREO = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+/**
+ * Formato obligatorio de la parte local: la letra "a" seguida de exactamente
+ * nueve dígitos. Es la forma del expediente en la Universidad de Sonora.
+ */
+const FORMATO_EXPEDIENTE = /^a\d{9}$/;
+
 /** Extrae el número de expediente de la parte local del correo. */
 export function extraerExpediente(correo: string): string {
   const local = correo.split("@")[0] ?? "";
@@ -71,9 +77,38 @@ export function esDominioInstitucional(correo: string): boolean {
   return correo.toLowerCase().endsWith(`@${DOMINIO_INSTITUCIONAL}`);
 }
 
+export function esExpedienteValido(correo: string): boolean {
+  return FORMATO_EXPEDIENTE.test(correo.split("@")[0] ?? "");
+}
+
 /**
- * Ejecuta las validaciones en orden, de la más barata a la más costosa.
- * Devuelve el primer motivo de rechazo encontrado.
+ * Explica por qué la parte local no cumple el formato "a" + 9 dígitos.
+ * Devuelve null cuando sí lo cumple.
+ */
+function motivoExpediente(local: string): string | null {
+  if (FORMATO_EXPEDIENTE.test(local)) return null;
+
+  const ejemplo = `a219203344@${DOMINIO_INSTITUCIONAL}`;
+
+  if (!local.startsWith("a")) {
+    return `El correo debe comenzar con la letra «a» seguida de 9 dígitos. Ejemplo: ${ejemplo}`;
+  }
+
+  const digitos = local.slice(1);
+
+  if (!/^\d*$/.test(digitos)) {
+    return `Después de la «a» solo puede haber dígitos. Ejemplo: ${ejemplo}`;
+  }
+
+  return `El expediente debe tener exactamente 9 dígitos después de la «a»; este tiene ${digitos.length}. Ejemplo: ${ejemplo}`;
+}
+
+/**
+ * Ejecuta las validaciones en orden y devuelve el primer motivo de rechazo.
+ *
+ * El orden importa: todo lo que se refiere a la forma del correo se comprueba
+ * antes de consultar el padrón, de modo que un correo mal escrito nunca revela
+ * si existe o no una cuenta con ese valor.
  */
 export function autenticar(correoCrudo: string, contrasena: string): Resultado {
   const correo = correoCrudo.trim().toLowerCase();
@@ -105,7 +140,14 @@ export function autenticar(correoCrudo: string, contrasena: string): Resultado {
     };
   }
 
-  // 4. Contraseña presente
+  // 4. Estructura del expediente: "a" + 9 dígitos.
+  //    Si falla, se rechaza aquí mismo y nunca se consulta el padrón.
+  const problema = motivoExpediente(correo.split("@")[0]);
+  if (problema) {
+    return { ok: false, codigo: "FORMATO_INVALIDO", mensaje: problema };
+  }
+
+  // 5. Contraseña presente
   if (contrasena === "") {
     return {
       ok: false,
@@ -114,18 +156,18 @@ export function autenticar(correoCrudo: string, contrasena: string): Resultado {
     };
   }
 
-  // 5. La cuenta debe existir en el padrón
+  // 6. La cuenta debe existir en el padrón
   const cuenta = CUENTAS.find((c) => c.correo === correo);
   if (!cuenta) {
     return {
       ok: false,
       codigo: "CUENTA_NO_ENCONTRADA",
       mensaje:
-        "El dominio es correcto, pero no existe un expediente activo con ese correo.",
+        "El correo tiene el formato correcto, pero no existe un expediente activo con ese número.",
     };
   }
 
-  // 6. Credenciales
+  // 7. Credenciales
   if (cuenta.contrasena !== contrasena) {
     return {
       ok: false,

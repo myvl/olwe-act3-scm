@@ -119,36 +119,64 @@ export default function Login() {
           <tr>
             <td>2</td>
             <td>
-              <span className="codigo">regina.unison.mx</span> (sin @)
+              <span className="codigo">a219203344.unison.mx</span> (sin @)
             </td>
             <td className="codigo">FORMATO_INVALIDO</td>
           </tr>
           <tr>
             <td>3</td>
             <td>
-              <span className="codigo">regina@gmail.com</span>
+              <span className="codigo">a219203344@gmail.com</span> (dominio ajeno)
             </td>
             <td className="codigo">DOMINIO_NO_INSTITUCIONAL</td>
           </tr>
           <tr>
             <td>4</td>
-            <td>Correo válido, contraseña vacía</td>
-            <td className="codigo">CONTRASENA_VACIA</td>
+            <td>
+              <span className="codigo">regina@unison.mx</span> (no empieza con «a»)
+            </td>
+            <td className="codigo">FORMATO_INVALIDO</td>
           </tr>
           <tr>
             <td>5</td>
             <td>
-              <span className="codigo">a000000000@unison.mx</span> (no existe)
+              <span className="codigo">b219203344@unison.mx</span> (otra letra)
+            </td>
+            <td className="codigo">FORMATO_INVALIDO</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>
+              <span className="codigo">a2192033@unison.mx</span> (8 dígitos)
+            </td>
+            <td className="codigo">FORMATO_INVALIDO</td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>
+              <span className="codigo">a2192033445@unison.mx</span> (10 dígitos)
+            </td>
+            <td className="codigo">FORMATO_INVALIDO</td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>Correo válido, contraseña vacía</td>
+            <td className="codigo">CONTRASENA_VACIA</td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>
+              <span className="codigo">a000000000@unison.mx</span> (no registrado)
             </td>
             <td className="codigo">CUENTA_NO_ENCONTRADA</td>
           </tr>
           <tr>
-            <td>6</td>
+            <td>10</td>
             <td>Cuenta real con contraseña equivocada</td>
             <td className="codigo">CONTRASENA_INCORRECTA</td>
           </tr>
           <tr>
-            <td>7</td>
+            <td>11</td>
             <td>
               <span className="codigo">a219203344@unison.mx</span> /{" "}
               <span className="codigo">buho2026</span>
@@ -164,9 +192,13 @@ export default function Login() {
         de datos ni sesión persistente: las cuentas viven en memoria y las
         contraseñas están en texto plano por tratarse de datos de prueba.
         <br />
-        La regla central del sistema es el filtro de dominio{" "}
-        <span className="codigo">@{DOMINIO_INSTITUCIONAL}</span>, que mantiene la
-        plataforma cerrada a estudiantes de la Universidad de Sonora.
+        El correo debe cumplir dos reglas de forma:{" "}
+        <span className="codigo">a</span> seguida de exactamente{" "}
+        <span className="codigo">9 dígitos</span>, y el dominio{" "}
+        <span className="codigo">@{DOMINIO_INSTITUCIONAL}</span>. Si falta
+        cualquiera de las dos, se rechaza como formato inválido y{" "}
+        <strong>no se consulta el padrón</strong>: un correo mal escrito nunca
+        revela si existe o no una cuenta con ese valor.
         <br />
         Lógica de validación en <span className="codigo">src/lib/auth.ts</span>.
       </p>

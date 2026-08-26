@@ -33,35 +33,59 @@ Abre <http://localhost:3000>.
 | `a221004512@unison.mx` | `medicina1` | Diego Ontiveros |
 | `a220117788@unison.mx` | `teatro123` | Ximena Bracamontes |
 
+### Formato obligatorio del correo
+
+```
+a219203344@unison.mx
+│└───┬────┘└────┬───┘
+│    │          └── dominio institucional
+│    └── exactamente 9 dígitos
+└── la letra «a»
+```
+
+Si falta cualquiera de las dos reglas de forma, el correo se rechaza como
+`FORMATO_INVALIDO` y **no se consulta el padrón**: un correo mal escrito nunca
+revela si existe o no una cuenta con ese valor.
+
 ### Casos de prueba
 
 | # | Entrada | Resultado esperado |
 | --- | --- | --- |
 | 1 | Correo vacío | `CORREO_VACIO` |
-| 2 | `regina.unison.mx` (sin @) | `FORMATO_INVALIDO` |
-| 3 | `regina@gmail.com` | `DOMINIO_NO_INSTITUCIONAL` |
-| 4 | Correo válido, contraseña vacía | `CONTRASENA_VACIA` |
-| 5 | `a000000000@unison.mx` | `CUENTA_NO_ENCONTRADA` |
-| 6 | Cuenta real, contraseña equivocada | `CONTRASENA_INCORRECTA` |
-| 7 | `a219203344@unison.mx` / `buho2026` | `ACCESO_CONCEDIDO` |
+| 2 | `a219203344.unison.mx` (sin @) | `FORMATO_INVALIDO` |
+| 3 | `a219203344@gmail.com` (dominio ajeno) | `DOMINIO_NO_INSTITUCIONAL` |
+| 4 | `regina@unison.mx` (no empieza con «a») | `FORMATO_INVALIDO` |
+| 5 | `b219203344@unison.mx` (otra letra) | `FORMATO_INVALIDO` |
+| 6 | `a2192033@unison.mx` (8 dígitos) | `FORMATO_INVALIDO` |
+| 7 | `a2192033445@unison.mx` (10 dígitos) | `FORMATO_INVALIDO` |
+| 8 | Correo válido, contraseña vacía | `CONTRASENA_VACIA` |
+| 9 | `a000000000@unison.mx` (no registrado) | `CUENTA_NO_ENCONTRADA` |
+| 10 | Cuenta real, contraseña equivocada | `CONTRASENA_INCORRECTA` |
+| 11 | `a219203344@unison.mx` / `buho2026` | `ACCESO_CONCEDIDO` |
 
-La tabla de casos también aparece en la propia pantalla, para poder ejecutarlos
-en vivo durante la revisión.
+La tabla también aparece en la propia pantalla, para poder ejecutarlos en vivo
+durante la revisión.
 
 ### Cómo funciona la validación
 
-`autenticar()` aplica seis comprobaciones en orden, de la más barata a la más
-costosa, y devuelve el primer motivo de rechazo junto con un código:
+`autenticar()` aplica siete comprobaciones en orden y devuelve el primer motivo
+de rechazo junto con un código. Todo lo relativo a la **forma** del correo se
+comprueba antes de tocar el padrón:
 
 1. Campo de correo no vacío
 2. Formato general de correo electrónico
 3. **Dominio `@unison.mx`** — la regla central del sistema
-4. Campo de contraseña no vacío
-5. La cuenta existe en el padrón simulado
-6. La contraseña coincide
+4. **Expediente `a` + 9 dígitos** — estructura de la parte local
+5. Campo de contraseña no vacío
+6. La cuenta existe en el padrón simulado
+7. La contraseña coincide
 
-El dominio permitido se lee de `NEXT_PUBLIC_DOMINIO_PERMITIDO`, así que cambiarlo
-no exige tocar el código.
+El correo se normaliza antes de validar (espacios y mayúsculas), así que
+`  A219203344@UNISON.MX  ` se acepta igual. El dominio permitido se lee de
+`NEXT_PUBLIC_DOMINIO_PERMITIDO`, así que cambiarlo no exige tocar el código.
+
+Cuando falla el paso 4, el mensaje precisa qué está mal: que no empieza con «a»,
+que hay caracteres no numéricos, o cuántos dígitos tiene de más o de menos.
 
 > Sin servidor, sin base de datos y sin sesión persistente. Las contraseñas están
 > en texto plano por tratarse de datos de prueba; al conectar Supabase Auth el
