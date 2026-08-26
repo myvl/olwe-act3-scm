@@ -1,17 +1,9 @@
-import type { Metadata, Viewport } from "next";
-import { StoreProvider } from "@/lib/store";
+import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Plan Búho — Universidad de Sonora",
-  description:
-    "Plataforma exclusiva para estudiantes de la Universidad de Sonora: publica planes, encuéntralos en el mapa y conecta de forma segura.",
-};
-
-export const viewport: Viewport = {
-  themeColor: "#143567",
-  width: "device-width",
-  initialScale: 1,
+  title: "Plan Búho — Autenticación",
+  description: "Módulo de autenticación institucional (prototipo no funcional)",
 };
 
 export default function RootLayout({
@@ -21,9 +13,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es">
-      <body>
-        <StoreProvider>{children}</StoreProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

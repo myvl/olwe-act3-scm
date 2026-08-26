@@ -1,100 +1,124 @@
-@import "tailwindcss";
+/* Estilos mínimos. Esta entrega prueba la lógica de autenticación, no el
+   diseño: la interfaz definitiva vive en _por-integrar/app/globals.css */
 
-@theme {
-  /* Paleta institucional: azul y oro de la Universidad de Sonora. */
-  --color-uni-50: #eef4fb;
-  --color-uni-100: #d7e5f5;
-  --color-uni-200: #b0cbea;
-  --color-uni-300: #7ea9d9;
-  --color-uni-400: #4a80c2;
-  --color-uni-500: #2a5fa5;
-  --color-uni-600: #1c4682;
-  --color-uni-700: #143567;
-  --color-uni-800: #0f2950;
-  --color-uni-900: #0a1c38;
-
-  --color-oro-300: #f7d68a;
-  --color-oro-400: #f0b323;
-  --color-oro-500: #d99a0d;
-
-  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, Helvetica, Arial,
-    sans-serif;
-}
-
-:root {
-  --fondo: #f6f7fb;
-  --superficie: #ffffff;
-  --borde: #e4e7ee;
-  --texto: #10182b;
-  --texto-suave: #5b6478;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fondo: #0b1120;
-    --superficie: #131c31;
-    --borde: #22304d;
-    --texto: #eef2f9;
-    --texto-suave: #96a1b8;
-  }
+* {
+  box-sizing: border-box;
 }
 
 body {
-  background: var(--fondo);
-  color: var(--texto);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
+  margin: 0;
+  padding: 24px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  color: #222;
+  background: #fff;
 }
 
-@utility superficie {
-  background: var(--superficie);
-  border: 1px solid var(--borde);
+h1 {
+  font-size: 20px;
+  margin: 0 0 4px;
 }
 
-@utility texto-suave {
-  color: var(--texto-suave);
+h2 {
+  font-size: 15px;
+  margin: 24px 0 8px;
 }
 
-/* El mapa de Leaflet necesita altura explícita y un z-index bajo para no
-   taparse con la barra de navegación. */
-.leaflet-container {
-  height: 100%;
+.contenedor {
+  max-width: 460px;
+  margin: 0 auto;
+}
+
+.subtitulo {
+  margin: 0 0 20px;
+  color: #666;
+  font-size: 13px;
+}
+
+fieldset {
+  border: 1px solid #bbb;
+  padding: 16px;
+  margin: 0 0 16px;
+}
+
+legend {
+  font-weight: bold;
+  font-size: 13px;
+  padding: 0 6px;
+}
+
+label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+input {
   width: 100%;
-  z-index: 0;
-  background: var(--superficie);
-  font-family: var(--font-sans);
+  padding: 6px 8px;
+  margin-bottom: 12px;
+  border: 1px solid #999;
+  font-family: inherit;
+  font-size: 14px;
 }
 
-.leaflet-popup-content-wrapper,
-.leaflet-popup-tip {
-  background: var(--superficie);
-  color: var(--texto);
+button {
+  padding: 7px 16px;
+  border: 1px solid #555;
+  background: #eee;
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
 }
 
-.leaflet-popup-content {
-  margin: 12px 14px;
+button:hover {
+  background: #ddd;
 }
 
-/* Barra de desplazamiento discreta para las listas laterales. */
-.scroll-fino::-webkit-scrollbar {
-  width: 8px;
-}
-.scroll-fino::-webkit-scrollbar-thumb {
-  background: var(--borde);
-  border-radius: 999px;
-}
-
-@keyframes aparecer {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.mensaje {
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  border: 1px solid;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
-.aparecer {
-  animation: aparecer 0.25s ease-out both;
+.error {
+  border-color: #a00;
+  background: #fdecec;
+  color: #900;
+}
+
+.exito {
+  border-color: #070;
+  background: #eaf7ea;
+  color: #050;
+}
+
+.codigo {
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+}
+
+th,
+td {
+  border: 1px solid #ccc;
+  padding: 5px 7px;
+  text-align: left;
+}
+
+th {
+  background: #f0f0f0;
+}
+
+.ayuda {
+  font-size: 12px;
+  color: #666;
+  line-height: 1.6;
 }
