@@ -37,12 +37,19 @@ const PLANES_INICIALES: Plan[] = [
 ];
 
 export default function Login() {
-  const [vista, setVista] = useState<"login" | "explorar">("login");
+  const [vista, setVista] = useState<"login" | "explorar" | "crear">("login");
   const [correo, setCorreo] = useState("");
   const [contrasena, setContrasena] = useState("");
   const [resultado, setResultado] = useState<Resultado | null>(null);
+
   const [planes, setPlanes] = useState<Plan[]>(PLANES_INICIALES);
   const [mensajePlan, setMensajePlan] = useState<string | null>(null);
+
+  // Estados del formulario Crear plan (Issue #2)
+  const [titulo, setTitulo] = useState("");
+  const [fecha, setFecha] = useState("");
+  const [lugar, setLugar] = useState("");
+  const [cupoMaximo, setCupoMaximo] = useState("");
 
   function enviar(e: React.FormEvent) {
     e.preventDefault();
@@ -66,6 +73,44 @@ export default function Login() {
     setMensajePlan("Te has unido al plan correctamente.");
   }
 
+  function crearPlan(e: React.FormEvent) {
+    e.preventDefault();
+    if (!titulo.trim() || !fecha.trim() || !lugar.trim()) {
+      setMensajePlan("Completa todos los campos obligatorios.");
+      return;
+    }
+    const nuevo: Plan = {
+      id: Date.now(),
+      titulo: titulo.trim(),
+      fecha: fecha.trim(),
+      lugar: lugar.trim(),
+      inscritos: 1,
+      cupoMaximo: Math.max(2, Number(cupoMaximo) || 10),
+    };
+    setPlanes((prev) => [nuevo, ...prev]);
+    setTitulo("");
+    setFecha("");
+    setLugar("");
+    setCupoMaximo("");
+    setMensajePlan("¡Plan creado con éxito!");
+    setVista("explorar");
+  }
+
+  function cancelarCreacion() {
+    const hayDatos = Boolean(titulo || fecha || lugar || cupoMaximo);
+    if (hayDatos) {
+      const confirmar = window.confirm(
+        "Tienes datos sin guardar. ¿Seguro que deseas cancelar y perder la información?"
+      );
+      if (!confirmar) return;
+    }
+    setTitulo("");
+    setFecha("");
+    setLugar("");
+    setCupoMaximo("");
+    setVista("explorar");
+  }
+
   return (
     <div className="contenedor">
       <nav style={{ display: "flex", gap: "8px", marginBottom: "16px" }}>
@@ -74,6 +119,9 @@ export default function Login() {
         </button>
         <button type="button" onClick={() => setVista("explorar")}>
           Explorar planes
+        </button>
+        <button type="button" onClick={() => setVista("crear")}>
+          Crear plan
         </button>
       </nav>
 
@@ -215,6 +263,65 @@ export default function Login() {
               );
             })}
           </div>
+        </>
+      )}
+
+      {vista === "crear" && (
+        <>
+          <h1>Plan Búho — Crear nuevo plan</h1>
+          <p className="subtitulo">
+            Ayuda: indica un título claro, fecha, punto de encuentro y cupo
+            máximo (mínimo 2 personas).
+          </p>
+
+          <form onSubmit={crearPlan}>
+            <fieldset>
+              <legend>Detalles del plan</legend>
+
+              <label htmlFor="titulo">Título del plan</label>
+              <input
+                id="titulo"
+                type="text"
+                value={titulo}
+                onChange={(e) => setTitulo(e.target.value)}
+                placeholder="Ej. Repaso de cálculo en Biblioteca Central"
+              />
+
+              <label htmlFor="fecha">Fecha y hora</label>
+              <input
+                id="fecha"
+                type="text"
+                value={fecha}
+                onChange={(e) => setFecha(e.target.value)}
+                placeholder="Ej. Jueves 16:00 hrs"
+              />
+
+              <label htmlFor="lugar">Ubicación</label>
+              <input
+                id="lugar"
+                type="text"
+                value={lugar}
+                onChange={(e) => setLugar(e.target.value)}
+                placeholder="Ej. Mesas de estudio, planta baja Edificio 5J"
+              />
+
+              <label htmlFor="cupo">Cupo máximo de asistentes</label>
+              <input
+                id="cupo"
+                type="number"
+                min={2}
+                max={50}
+                value={cupoMaximo}
+                onChange={(e) => setCupoMaximo(e.target.value)}
+                placeholder="Ej. 8 (mínimo 2, máximo 50)"
+              />
+
+              <button type="submit">Publicar plan</button>{" "}
+              <button type="button" onClick={cancelarCreacion}>
+                Cancelar
+              </button>
+            </fieldset>
+          </form>
         </>
       )}
     </div>
